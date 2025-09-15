@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>برغموت - النسخة النهائية</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
+
+
+    <style>
+        :root { --primary-color: #667eea; --secondary-color: #764ba2; --accent-color: #8e44ad; --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%); --text-color: #333; --text-light: #666; --bg-overlay: rgba(255, 255, 255, 0.95); --border-color: rgba(0,0,0,0.1); --shadow: 0 4px 20px rgba(0, 0, 0, 0.1); --bergamot-color: #275D01; --fullscreen-bg: rgba(245, 245, 245, 0.98); }
+        body.theme-black { --primary-color: #34495e; --secondary-color: #2c3e50; --accent-color: #f39c12; --bg-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); --text-color: #ecf0f1; --bg-overlay: rgba(44, 62, 80, 0.98); --border-color: rgba(255, 255, 255, 0.1); --bergamot-color: #9CCC65; --fullscreen-bg: rgba(20, 20, 20, 0.98); }
+        body.theme-blue { --primary-color: #1e3c72; --secondary-color: #2a5298; --accent-color: #00d4ff; --bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); --text-color: #ffffff; --bg-overlay: rgba(30, 60, 114, 0.97); --border-color: rgba(255, 255, 255, 0.2); --bergamot-color: #A5D6A7; --fullscreen-bg: rgba(20, 40, 80, 0.98); }
+        body.theme-violet { --primary-color: #4B0082; --secondary-color: #4C2C92; --accent-color: #9370DB; --bg-gradient: linear-gradient(135deg, #4C2C92 0%, #4B0082 100%); --text-color: #ffffff; --bg-overlay: rgba(75, 0, 130, 0.96); --border-color: rgba(255, 255, 255, 0.2); --bergamot-color: #C5E1A5; --fullscreen-bg: rgba(50, 20, 90, 0.98); }
+        body.theme-warm { --primary-color: #5D4037; --secondary-color: #795548; --accent-color: #FFA000; --bg-gradient: linear-gradient(135deg, #D4B996 0%, #C8A986 100%); --text-color: #4E342E; --text-light: #6D4C41; --bg-overlay: rgba(239, 232, 220, 0.98); --border-color: rgba(93, 64, 55, 0.2); --bergamot-color: #556B2F; --fullscreen-bg: rgba(212, 185, 150, 0.98); }
+        body.theme-green { --primary-color: #1F5500; --secondary-color: #2E7D32; --accent-color: #66BB6A; --bg-gradient: linear-gradient(135deg, #1F5500 0%, #2E7D32 100%); --text-color: #ffffff; --bg-overlay: rgba(31, 85, 0, 0.97); --border-color: rgba(255, 255, 255, 0.2); --bergamot-color: #E6EE9C; --fullscreen-bg: rgba(20, 60, 20, 0.98); }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { height: 100%; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; direction: rtl; text-align: right; touch-action: manipulation; }
+        .app-container { height: 100vh; background: var(--bg-gradient); display: flex; flex-direction: column; }
+        .mobile-header { background: var(--bg-overlay); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 1rem; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); flex-shrink: 0; transition: transform 0.3s ease-in-out; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .app-title { display: flex; align-items: center; gap: 0.2rem; color: var(--text-color); }
+        #header-logo { height: 48px; width: auto; vertical-align: middle; }
+        .bergamot-name-header { font-family: 'Tajawal', sans-serif; font-weight: 700; color: var(--bergamot-color); }
+        .header-actions { display: flex; gap: 0.5rem; align-items: center; }
+        .header-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; align-items: stretch; }
+        .main-container { flex: 1; padding: 1rem; display: flex; flex-direction: column; gap: 1rem; transition: padding 0.3s ease; overflow-y: auto; }
+        .pdf-viewer-section { background: var(--bg-overlay); border-radius: 15px; padding: 1rem; box-shadow: var(--shadow); position: relative; display: flex; flex-direction: column; flex-shrink: 0; }
+        .loading-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; min-height: 50vh; }
+        #welcome-logo { max-width: 90%; max-height: 350px; margin-bottom: 1rem; margin-top: 20px; }
+        .bergamot-name-welcome { font-family: 'El Messiri', cursive; font-weight: 700; font-size: 2.8rem; color: var(--bergamot-color); }
+        .pdf-viewer { display: flex; flex-direction: column; position: relative; }
+        .flipbook-container { flex: 1; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.05); border-radius: 10px; overflow: auto; min-height: 400px; cursor: pointer; }
+        .pdf-page { object-fit: contain; border-radius: 5px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); display: block; max-width: 100%; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .control-btn, .btn-icon, .btn-close, .btn-icon-small { background-color: var(--primary-color); color: white; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .control-btn:hover, .btn-icon:hover, .btn-close:hover, .btn-icon-small:hover { background-color: var(--secondary-color); transform: scale(1.1); }
+        .control-btn:active, .btn-icon:active, .btn-primary:active, .btn-secondary:active, .btn-icon-small:active { transform: scale(0.95); filter: brightness(0.9); transition: transform 0.1s, filter 0.1s; }
+        .control-btn:disabled, .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+        .control-btn { width: 45px; height: 45px; font-size: 1.1rem; }
+        .btn-icon { width: 40px; height: 40px; font-size: 1rem; }
+        .btn-close { width: 32px; height: 32px; font-size: 1rem; }
+        .btn-primary, .btn-secondary { padding: 0.75rem 1rem; border-radius: 25px; font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border: 1px solid transparent; cursor: pointer; transition: all 0.3s ease; flex-grow: 1; }
+        body:not(.theme-black) .btn-primary, body:not(.theme-black) .btn-secondary { border-color: rgba(0,0,0,0.1); }
+        body.theme-black .btn-primary, body.theme-black .btn-secondary { border-color: rgba(255,255,255,0.2); }
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-secondary { background-color: var(--secondary-color); color: white; }
+        .touch-controls { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; }
+        .page-info { font-weight: 600; color: var(--text-color); background: rgba(0,0,0,0.05); padding: 0.5rem 1rem; border-radius: 20px; font-size: 1rem; }
+        .translation-wrapper { position: relative; display: flex; flex-grow: 2; }
+        .translation-trigger-btn { display: flex; background-color: #e0e0e0; color: #333; border-radius: 25px; overflow: hidden; min-height: 43.5px; width: 100%; border: 1px solid rgba(0,0,0,0.1); transition: all 0.3s ease; }
+        .arrow-section { background-color: var(--accent-color); padding: 0 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; }
+        .text-section { flex-grow: 1; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 0.9rem; cursor: pointer; }
+        .translator-dropdown { position: absolute; top: 110%; left: 0; width: 160px; background: var(--bg-overlay); border-radius: 15px; box-shadow: var(--shadow); z-index: 110; overflow: hidden; display: none; border: 1px solid var(--border-color); }
+        .translator-dropdown ul { list-style: none; padding: 0.5rem; margin: 0; }
+        .translator-dropdown li { padding: 0.75rem 1rem; border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: bold; direction: ltr; text-align: left; }
+        .translator-dropdown li:hover { background-color: rgba(128,128,128,0.1); }
+        .translator-dropdown li.service-available { color: var(--primary-color); }
+        .translator-dropdown li.service-unavailable { opacity: 0.6; cursor: not-allowed; }
+        body.theme-black .translator-dropdown li.service-available, body.theme-blue .translator-dropdown li.service-available, body.theme-violet .translator-dropdown li.service-available, body.theme-green .translator-dropdown li.service-available { color: var(--text-color); }
+        .translator-dropdown li .status-indicator { font-size: 1.2rem; }
+        #fullscreenBtn { position: absolute; top: 1rem; right: 1rem; z-index: 20; width: 38px; height: 38px; display: none; background: transparent; border: none; color: #FAFAFA; text-shadow: 0 1px 3px rgba(0,0,0,0.6); opacity: 0; transition: all 0.4s ease; font-size: 1.5rem; font-weight: bold; line-height: 1; padding: 0; cursor: pointer; }
+        #fullscreenBtn.visible { display: flex; align-items: center; justify-content: center; opacity: 1; }
+        .fullscreen-icon-wrapper { display: flex; transition: transform 0.4s ease; transform: rotate(-45deg); pointer-events: none; }
+        .fullscreen-icon-wrapper span { transition: transform 0.4s ease; display: block; }
+        .fs-nav-bottom-container { position: absolute; bottom: 5rem; left: 50%; transform: translateX(-50%); z-index: 1501; display: none; gap: 1.5rem; }
+        .fs-nav-btn { width: 50px; height: 50px; background-color: rgba(0, 0, 0, 0.3); color: white; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer; backdrop-filter: blur(5px); opacity: 0.7; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
+        body.fullscreen-active .fs-arrow-left { transform: translateX(-3px); }
+        body.fullscreen-active .fs-arrow-right { transform: translateX(3px); }
+        body.fullscreen-active .mobile-header { transform: translateY(-120%); }
+        body.fullscreen-active .main-container { padding: 0; }
+        body.fullscreen-active .pdf-viewer-section { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: 1500; border-radius: 0; background: var(--fullscreen-bg); display: flex; align-items: center; justify-content: center; padding-bottom: 5vh; }
+        body.fullscreen-active .touch-controls { display: none; }
+        body.fullscreen-active #fullscreenBtn { color: #f5f5dc; }
+        body.fullscreen-active .fs-nav-bottom-container { display: flex; }
+        body.fullscreen-active .fs-nav-btn:hover { background-color: rgba(0, 0, 0, 0.5); opacity: 1; transform: scale(1.1); }
+        body.fullscreen-active .pdf-page { box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); z-index: 2500; display: none; justify-content: center; align-items: center; padding: 1rem; }
+        .modal-overlay.show { display: flex; }
+        .modal-content { background: var(--bg-overlay); color: var(--text-color); padding: 1.5rem; border-radius: 15px; box-shadow: var(--shadow); width: 95%; max-width: 680px; position: relative; display: flex; flex-direction: column; max-height: 90vh; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+        .modal-body { overflow-y: auto; padding-right: 10px; padding-left: 10px; }
+        .modal-footer { text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color); font-size: 0.9rem; }
+        #apiKeysContainer { display: none; margin-top: 1rem; background-color: rgba(128, 128, 128, 0.05); border: 1px solid var(--border-color); border-radius: 10px; padding: 1rem; }
+        .info-box { background-color: rgba(128, 128, 128, 0.08); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color); }
+        .info-box ul { padding-right: 20px; }
+        .contact-link { text-decoration: none; color: var(--accent-color); font-size: 1.2rem; transition: transform 0.3s ease; display: inline-block; vertical-align: middle; margin-right: 8px;}
+        .link-style { color: var(--accent-color); font-weight: bold; text-decoration: none; }
+        .notification { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 20px; color: white; z-index: 3000; box-shadow: 0 4px 12px rgba(0,0,0,0.25); transition: top 0.5s ease-in-out; font-weight: 500; font-size: 0.9rem; }
+        .notification.show { top: 1rem; }
+        .notification.error { background-color: #e74c3c; }
+        .notification.success { background-color: #27ae60; }
+        .notification.info { background-color: #2980b9; }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group label { margin-bottom: 0.5rem; display: block; font-weight: 600; }
+        .api-key-input, .filename-input { width: 100%; padding: 12px; font-size: 1rem; border-radius: 8px; border: 1px solid var(--border-color); background-color: rgba(128, 128, 128, 0.08); color: var(--text-color); transition: border-color 0.3s ease, box-shadow 0.3s ease; direction: ltr; text-align: left; }
+        #creatorTextArea { width: 100%; min-height: 25vh; padding: 12px; font-size: 1rem; border-radius: 8px; border: 1px solid var(--border-color); background-color: rgba(128, 128, 128, 0.08); color: var(--text-color); transition: border-color 0.3s ease, box-shadow 0.3s ease; resize: vertical; }
+        .history-list { list-style: none; padding: 0; }
+        .history-item { display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-color); gap: 1rem; }
+        .history-item-name { flex-grow: 1; font-weight: 500; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .history-item-name input { width: 100%; padding: 8px; border-radius: 5px; border: 1px solid var(--border-color); background: rgba(0,0,0,0.05); color: var(--text-color); }
+        .history-item-actions { display: flex; gap: 0.5rem; flex-shrink: 0; position: relative; }
+        .btn-icon.action-btn-history { background: none; border: none; color: var(--accent-color); box-shadow: none; width: 35px; height: 35px; font-size: 1.1rem; }
+        .btn-icon.action-btn-history:hover { background-color: rgba(128,128,128,0.1); }
+        .empty-history { text-align: center; padding: 2rem; color: var(--text-light); }
+        .empty-history i { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.7; }
+        #translationPanels { display: none; flex-direction: column; background: var(--bg-overlay); border-radius: 15px; box-shadow: var(--shadow); overflow: hidden; min-height: 65vh; }
+        .translation-panel { padding: 1rem; display: flex; flex-direction: column; height: 100%; }
+        .panel-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color); }
+        .panel-header .header-buttons { display: flex; gap: 0.5rem; }
+        .panel-header h3 { flex-grow: 1; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #copyAllBtn { background-color: var(--primary-color); color: white; border: none; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s; }
+        .translation-content { flex-grow: 1; overflow-y: auto; padding: 0.5rem; }
+        .translated-document-header { padding: 0.5rem 1rem; margin-bottom: 1.5rem; background: rgba(0,0,0,0.03); border-radius: 8px; border-right: 4px solid var(--accent-color); font-style: italic; }
+        .page-translation { margin-bottom: 2rem; }
+        .page-translation p { font-size: 1rem; line-height: 1.9; color: var(--text-color); white-space: pre-wrap; word-wrap: break-word; }
+        .page-translation h4 { margin-top: 0; margin-bottom: 0.5rem; color: var(--text-light); font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; }
+        .bullet::before { content: '●'; color: var(--accent-color); font-weight: bold; margin-left: 8px; display: inline-block; }
+        .original-text-body { font-family: monospace; font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; text-align: left; direction: ltr; }
+        .btn-icon-small { background: none; border: 1px solid var(--border-color); color: var(--text-light); width: 30px; height: 30px; font-size: 0.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; }
+        .export-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+        .history-options-menu { position: absolute; background-color: var(--bg-overlay); border-radius: 8px; box-shadow: var(--shadow); z-index: 2600; overflow: hidden; border: 1px solid var(--border-color); display: none; min-width: 150px; }
+        .history-options-menu ul { list-style: none; padding: 0.5rem; margin: 0; }
+        .history-options-menu li { padding: 0.75rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+        .history-options-menu li:hover { background-color: rgba(128,128,128,0.1); }
+        .history-options-menu li i { color: var(--accent-color); }
+        .settings-actions-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+        .actions-row { display: flex; justify-content: space-around; align-items: center; width: 100%; gap: 0.5rem; }
+        .settings-actions-grid .btn-icon { background-color: rgba(128, 128, 128, 0.08); border: 1px solid var(--border-color); color: var(--text-color); width: 70px; height: 55px; font-size: 1.2rem; flex-direction: column; gap: 4px; border-radius: 12px; }
+        .settings-actions-grid .btn-icon span { font-size: 0.6rem; font-weight: bold; font-family: 'Tajawal', sans-serif; }
+        .email-copy { cursor: pointer; color: var(--text-light); transition: color 0.3s; margin-top: 0.5rem; }
+        .email-copy:hover { color: var(--accent-color); }
+    </style>
+</head>
+<body>
+    <div id="settingsModal" class="modal-overlay">
+         <div class="modal-content">
+              <div class="modal-header">
+                   <h2><i class="fas fa-cog"></i> إعدادات</h2>
+                   <button id="closeSettingsModalBtn" class="btn-close">&times;</button>
+              </div>
+              <div class="modal-body">
+                <div class="settings-actions-grid">
+                    <div class="actions-row">
+                        <button id="themeToggle" class="btn-icon" title="تغيير اللون"><i class="fas fa-palette"></i><span>الثيمات</span></button>
+                        <button id="historyBtn" class="btn-icon" title="سجل الترجمة"><i class="fas fa-history"></i><span>السجل</span></button>
+                        <button id="creatorBtn" class="btn-icon" title="اصنع المحتوى"><i class="fas fa-magic"></i><span>الإنتاج</span></button>
+                    </div>
+                     <div class="actions-row">
+                        <button id="discussBtn" class="btn-icon" title="نقاش"><i class="fas fa-comments"></i><span>المناقشة</span></button>
+                        <button id="aboutBtn" class="btn-icon" title="حول التطبيق"><i class="fas fa-info-circle"></i><span>نبذة</span></button>
+                    </div>
+                </div>
+                
+                 <button id="apiKeysToggleBtn" class="btn-primary" style="width: 100%;"><i class="fas fa-key" style="color: #f39c12;"></i>&nbsp;<span>API Keys</span></button>
+                 <div id="apiKeysContainer">
+                      <div class="input-group">
+                          <label><a href="https://platform.deepseek.com/api_keys" target="_blank" class="link-style">DeepSeek</a></label>
+                          <input type="password" id="deepseekApiKeyInput" class="api-key-input" placeholder="يبدأ بـ sk-...">
+                      </div>
+                      <div class="input-group">
+                          <label><a href="https://api.together.ai/settings/api-keys" target="_blank" class="link-style">GPT-4</a></label>
+                          <input type="password" id="togetherApiKeyInput" class="api-key-input" placeholder="مفتاح TogetherAI">
+                      </div>
+                      <div class="input-group">
+                          <label><a href="https://aistudio.google.com/apikey" target="_blank" class="link-style">Gemini</a></label>
+                          <input type="password" id="geminiApiKeyInput" class="api-key-input" placeholder="مفتاح Google AI Studio">
+                      </div>
+                      <div class="input-group">
+                          <label><a href="https://dashboard.cohere.com/api-keys" target="_blank" class="link-style">Cohere</a></label>
+                          <input type="password" id="cohereApiKeyInput" class="api-key-input" placeholder="مفتاح Cohere">
+                      </div>
+                      <div class="input-group">
+                          <label><a href="https://account.lingvanex.com/ar/dashboard/" target="_blank" class="link-style">Lingvanex</a></label>
+                          <input type="password" id="lingvanexApiKeyInput" class="api-key-input" placeholder="مفتاح Lingvanex">
+                      </div>
+                      <div class="input-group">
+                          <label><a href="https://www.deepl.com/en/your-account/keys" target="_blank" class="link-style">DeepL</a></label>
+                          <input type="password" id="deeplApiKeyInput" class="api-key-input" placeholder="ينتهي بـ :fx أو بدون">
+                          <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 5px;">يطلب بطاقة ائتمان فعالة للتوثيق، لا يقتطع اي مبلغ</p>
+                      </div>
+                      <button id="saveKeysBtn" class="btn-secondary" style="width: 100%;"><i class="fas fa-plug"></i>&nbsp;<span>فحص وتشغيل</span></button>
+                 </div>
+              </div>
+              <div class="modal-footer">
+                   <p style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                        <span>&copy; مرتضى الدحيدحاوي</span>
+                        <a href="https://t.me/Mortdh190" target="_blank" title="تواصل معي" class="contact-link"><i class="fas fa-paper-plane"></i></a>
+                   </p>
+                   <p id="copyEmailLink" class="email-copy" title="نسخ البريد الإلكتروني">mortdha123321@gmail.com</p>
+              </div>
+         </div>
+       </div>
+
+    <div id="aboutModal" class="modal-overlay">
+        <div class="modal-content">
+             <div class="modal-header">
+                  <h2><i class="fas fa-info-circle"></i> حول التطبيق</h2>
+                  <button id="closeAboutModalBtn" class="btn-close">&times;</button>
+             </div>
+             <div class="modal-body">
+                <h3 style="margin-top: 1rem;">تعليمات الاستخدام</h3>
+                <div class="info-box" style="margin-top: 0.5rem;">
+                     <p style="line-height: 1.8; font-size: 0.9rem;">
+                         <b>للحصول على مفاتيح API:</b> لتحقيق أفضل أداء، نوصي بالحصول على مفاتيح API من خدمات الترجمة المختلفة. اضغط على زر "API Keys"، ثم انقر على اسم أي خدمة (مثل Gemini) للانتقال مباشرة إلى صفحة إنشاء المفاتيح الخاصة بها بعد تسجيل حسابك.<br>
+                         <b>الحفاظ على الرصيد:</b> كل الخدمات توفر رصيداً محدوداً. لتجنب استهلاكه بسرعة، قم بالتبديل بين خدمات الترجمة المختلفة لكل مستند.<br>
+                         <b>السجل:</b> سيحتفظ التطبيق بنسخة من ترجماتك في ذاكرة السجل. هذا يعني أنك لن تحتاج لترجمة نفس المستند مرة أخرى، مما يوفر من رصيدك ويسرّع من عملك في المستقبل.
+                     </p>
+                </div>
+                
+                <h3 style="margin-top: 1.5rem;">نبذة عن التطبيق</h3>
+                <div class="info-box" style="margin-top: 0.5rem;">
+                     <p style="line-height: 1.8;">
+                        <span style="font-weight: bold;"><span class="bergamot-name-header">برغموت</span></span> أداة متطورة للطلبة الجامعيين، متخصص في ترجمة وتلخيص المحاضرات بصيغ PDF.<br>
+                        تصدير الترجمات والملخصات بصيغ HTML.<br>
+                        يستخدم الربط بأدق نماذج الترجمة المتقدمة بطريقة مبتكرة وسريعة،<br>
+                        يوفر ترجمة علمية اكاديمية احترافية بضغطة زر من هاتفك،<br>
+                        والأهم الاحتفاظ بخصوصيتك وسهولة الاستخدام.
+                     </p>
+                  </div>
+             </div>
+        </div>
+      </div>
+
+    <div id="creatorModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-magic"></i> اصنع المحتوى</h2>
+                <button id="closeCreatorModalBtn" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="creatorFilename">اسم الملف</label>
+                    <input type="text" id="creatorFilename" class="filename-input" placeholder="ملخص - اسئلة واجوبة - MCQ">
+                </div>
+                <div class="input-group">
+                    <label for="creatorTextArea">الصق النص هنا...</label>
+                    <textarea id="creatorTextArea"></textarea>
+                </div>
+                <div class="export-buttons">
+                    <button id="saveCreatorHtmlBtn" class="btn-primary"><i class="fas fa-download"></i> الحفظ في الهاتف</button>
+                    <button id="shareCreatorHtmlBtn" class="btn-secondary"><i class="fas fa-share-alt"></i> المشاركة للخارج</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="historyModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-history"></i> سجل الترجمة</h2>
+                <button id="closeHistoryModalBtn" class="btn-close">&times;</button>
+            </div>
+            <div id="historyBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="historyViewModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-book-open"></i> عرض الترجمة</h2>
+                <button id="closeHistoryViewModalBtn" class="btn-close">&times;</button>
+            </div>
+            <div id="historyViewBody" class="modal-body" style="line-height: 1.9; white-space: pre-wrap;"></div>
+            <div class="modal-footer" style="border-top: none; padding-top: 0; margin-top: 1rem;">
+                 <button id="copyHistoryViewBtn" class="btn-primary" style="width: 100%;"><i class="fas fa-copy"></i> نسخ النص</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="originalTextModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-alt"></i> النص الأصلي للمستند</h2>
+                <button id="closeOriginalTextBtn" class="btn-close">&times;</button>
+            </div>
+            <div id="originalTextBody" class="modal-body original-text-body"></div>
+            <div class="modal-footer" style="border-top: none; padding-top: 0; margin-top: 1rem;">
+                 <button id="copyOriginalTextBtn" class="btn-primary" style="width: 100%;"><i class="fas fa-copy"></i> نسخ النص</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exportModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-file-export"></i> تصدير ومشاركة</h2>
+                <button id="closeExportModalBtn" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="exportFilename">اسم الملف</label>
+                    <input type="text" id="exportFilename" class="filename-input" placeholder="ترجمة مستندي...">
+                </div>
+                <div class="export-buttons">
+                    <button id="saveHtmlBtn" class="btn-primary"><i class="fas fa-download"></i> الحفظ في الهاتف</button>
+                    <button id="shareHtmlBtn" class="btn-secondary"><i class="fas fa-share-alt"></i> المشاركة للخارج</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="mobile-header">
+            <div class="header-top">
+                <div class="app-title">
+                    <img src="" id="header-logo" class="app-logo">
+                    <h1><span class="bergamot-name-header">برغموت</span></h1>
+                </div>
+                <div class="header-actions">
+                    <button id="settingsBtn" class="btn-icon" title="الإعدادات"><i class="fas fa-cog"></i></button>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button id="loadPdfBtn" class="btn-primary"><i class="fas fa-upload"></i><span>تحميل PDF</span></button>
+                <button id="extractTextBtn" class="btn-secondary" disabled><i class="fas fa-file-alt"></i><span>عرض النص</span></button>
+                <div class="translation-wrapper">
+                    <div id="translationTrigger" class="translation-trigger-btn">
+                        <div id="translationText" class="text-section"><span>الترجمة</span></div>
+                        <div id="translationArrow" class="arrow-section"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div id="translatorDropdown" class="translator-dropdown">
+                        <ul>
+                            <li data-value="gemini">Gemini <span class="status-indicator"></span></li>
+                            <li data-value="deepseek">DeepSeek <span class="status-indicator"></span></li>
+                            <li data-value="together">GPT-4 <span class="status-indicator"></span></li>
+                            <li data-value="cohere">Cohere <span class="status-indicator"></span></li>
+                            <li data-value="lingvanex">Lingvanex <span class="status-indicator"></span></li>
+                            <li data-value="deepl">DeepL <span class="status-indicator"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <div class="pdf-viewer-section">
+                <button id="fullscreenBtn" title="وضع ملء الشاشة">
+                    <div class="fullscreen-icon-wrapper">
+                        <span class="fs-arrow-left">&lt;</span><span class="fs-arrow-right">&gt;</span>
+                    </div>
+                </button>
+                <div class="fs-nav-bottom-container">
+                    <button id="fullscreenNextBtn" class="fs-nav-btn next"><i class="fas fa-chevron-right"></i></button>
+                    <button id="fullscreenPrevBtn" class="fs-nav-btn prev"><i class="fas fa-chevron-left"></i></button>
+                </div>
+                <div id="loadingMessage" class="loading-screen">
+                    <div class="loading-content">
+                        <img src="" id="welcome-logo" class="app-logo">
+                        <h2 style="margin-bottom: 0.5rem;"><span class="bergamot-name-welcome">برغموت</span></h2>
+                        <p style="color: var(--text-light);">عارض PDF المتقدم مع ترجمة علمية ذكية.</p>
+                    </div>
+                </div>
+                <div id="pdfViewer" class="pdf-viewer" style="display: none;">
+                    <div id="flipbook" class="flipbook-container"></div>
+                    <div class="touch-controls">
+                        <button id="prevPageBtn" class="control-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                        <div class="page-info"><span>0</span> / <span>0</span></div>
+                        <button id="nextPageBtn" class="control-btn" disabled><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div id="translationPanels"></div>
+        </main>
+    </div>
+
+    <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+    <div id="notification" class="notification"></div>
+    <div id="historyOptionsMenu" class="history-options-menu"></div>
+
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const getEl = id => document.getElementById(id);
+        const discussBtn = getEl('discussBtn');
+        
+        const fileInput = getEl('fileInput'), loadPdfBtn = getEl('loadPdfBtn'), extractTextBtn = getEl('extractTextBtn');
+        const pdfViewer = getEl('pdfViewer'), flipbookContainer = getEl('flipbook'), loadingMessage = getEl('loadingMessage');
+        const prevPageBtn = getEl('prevPageBtn'), nextPageBtn = getEl('nextPageBtn');
+        const currentPageNumSpan = document.querySelector('.page-info span:first-child'), totalPagesNumSpan = document.querySelector('.page-info span:last-child');
+        const settingsBtn = getEl('settingsBtn'), settingsModal = getEl('settingsModal'), closeSettingsModalBtn = getEl('closeSettingsModalBtn');
+        const apiKeysToggleBtn = getEl('apiKeysToggleBtn'), apiKeysContainer = getEl('apiKeysContainer'), saveKeysBtn = getEl('saveKeysBtn');
+        const fullscreenBtn = getEl('fullscreenBtn'), fullscreenPrevBtn = getEl('fullscreenPrevBtn'), fullscreenNextBtn = getEl('fullscreenNextBtn');
+        const historyBtn = getEl('historyBtn'), themeToggle = getEl('themeToggle');
+        const historyModal = getEl('historyModal'), closeHistoryModalBtn = getEl('closeHistoryModalBtn'), historyBody = getEl('historyBody');
+        const historyViewModal = getEl('historyViewModal'), closeHistoryViewModalBtn = getEl('closeHistoryViewModalBtn'), historyViewBody = getEl('historyViewBody'), copyHistoryViewBtn = getEl('copyHistoryViewBtn');
+        const translationTrigger = getEl('translationTrigger'), translationText = getEl('translationText'), translatorDropdown = getEl('translatorDropdown');
+        const translationPanels = getEl('translationPanels');
+        const originalTextModal = getEl('originalTextModal'), closeOriginalTextBtn = getEl('closeOriginalTextBtn'), originalTextBody = getEl('originalTextBody'), copyOriginalTextBtn = getEl('copyOriginalTextBtn');
+        const notification = getEl('notification');
+        const exportModal = getEl('exportModal'), closeExportModalBtn = getEl('closeExportModalBtn'), exportFilenameInput = getEl('exportFilename'), saveHtmlBtn = getEl('saveHtmlBtn'), shareHtmlBtn = getEl('shareHtmlBtn');
+        const historyOptionsMenu = getEl('historyOptionsMenu');
+
+        const aboutBtn = getEl('aboutBtn');
+        const aboutModal = getEl('aboutModal');
+        const closeAboutModalBtn = getEl('closeAboutModalBtn');
+        const creatorBtn = getEl('creatorBtn');
+        const creatorModal = getEl('creatorModal');
+        const closeCreatorModalBtn = getEl('closeCreatorModalBtn');
+        const copyEmailLink = getEl('copyEmailLink');
+        const creatorFilenameInput = getEl('creatorFilename');
+        const creatorTextArea = getEl('creatorTextArea');
+        const saveCreatorHtmlBtn = getEl('saveCreatorHtmlBtn');
+        const shareCreatorHtmlBtn = getEl('shareCreatorHtmlBtn');
+
+        const apiKeyInputs = {
+            deepseek: getEl('deepseekApiKeyInput'), together: getEl('togetherApiKeyInput'),
+            gemini: getEl('geminiApiKeyInput'), cohere: getEl('cohereApiKeyInput'),
+            lingvanex: getEl('lingvanexApiKeyInput'), deepl: getEl('deeplApiKeyInput')
+        };
+        
+        let pdfDoc = null, pageNum = 1, totalPages = 0, currentFile = null;
+        let apiKeys = {}, selectedService = null;
+        let translationDisplayInterval = null;
+        let currentFileId = null, currentOriginalText = '', currentTranslatedHTML = '', isTranslationComplete = false;
+        const themes = ['', 'theme-black', 'theme-blue', 'theme-violet', 'theme-warm', 'theme-green'];
+        let currentThemeIndex = 0;
+        let isExtracting = false;
+
+        const headerLogoUrl = 'https://up6.cc/2025/08/175502681630191.png';
+        const welcomeLogoUrl = 'https://c.top4top.io/p_3512ajpam2.png';
+        const headerCacheKey = 'bergamot_header_logo_cache_v6';
+        const welcomeCacheKey = 'bergamot_welcome_logo_cache_v5';
+
+        async function cacheAndSetImages() {
+            const setImage = (selector, url, cacheKey) => {
+                const elements = document.querySelectorAll(selector);
+                try {
+                    const cachedImage = localStorage.getItem(cacheKey);
+                    if (cachedImage) {
+                        elements.forEach(el => el.src = cachedImage);
+                        return; 
+                    }
+                } catch (e) { console.warn("Could not read from localStorage:", e); }
+                elements.forEach(el => el.src = url);
+                fetch(url).then(response => response.blob()).then(blob => {
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        try { localStorage.setItem(cacheKey, reader.result); } 
+                        catch (e) { console.error("Could not cache image:", e); }
+                    };
+                    reader.readAsDataURL(blob);
+                }).catch(e => console.error("Failed to fetch and cache image:", e));
+            };
+            setImage('#header-logo', headerLogoUrl, headerCacheKey);
+            setImage('#welcome-logo', welcomeLogoUrl, welcomeCacheKey);
+        }
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js`;
+
+        function showNotification(message, type = 'info', duration = 4000) {
+            notification.textContent = message;
+            notification.className = `notification show ${type}`;
+            setTimeout(() => { notification.classList.remove('show'); }, duration);
+        }
+
+        const renderPage = async (num) => {
+            if (!pdfDoc) return;
+            try {
+                const page = await pdfDoc.getPage(num);
+                const scale = document.body.classList.contains('fullscreen-active') ? 2.5 : 2.0;
+                const viewport = page.getViewport({ scale: scale });
+                const canvas = document.createElement('canvas');
+                canvas.height = viewport.height; canvas.width = viewport.width; canvas.className = 'pdf-page';
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                flipbookContainer.innerHTML = ''; flipbookContainer.appendChild(canvas);
+                currentPageNumSpan.textContent = num; totalPagesNumSpan.textContent = totalPages;
+                prevPageBtn.disabled = (num <= 1); nextPageBtn.disabled = (num >= totalPages);
+            } catch(e) { console.error("Error rendering page", e); }
+        };
+
+        const loadFile = (file) => {
+            currentFileId = `${file.name}-${file.size}-${file.lastModified}`;
+            currentFile = file;
+            translationPanels.style.display = 'none';
+            pdfViewer.style.display = 'none';
+            loadingMessage.style.display = 'flex';
+            currentTranslatedHTML = '';
+            currentOriginalText = '';
+            isTranslationComplete = false;
+            extractTextBtn.disabled = true;
+
+            const history = getHistory();
+            const historyItem = history.find(item => item.id === currentFileId);
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const loadingTask = pdfjsLib.getDocument(new Uint8Array(e.target.result));
+                    pdfDoc = await loadingTask.promise;
+                    totalPages = pdfDoc.numPages;
+                    pageNum = 1;
+                    loadingMessage.style.display = 'none';
+                    pdfViewer.style.display = 'flex';
+                    await renderPage(pageNum);
+
+                    if (historyItem) {
+                        showNotification("تم العثور على ترجمة في السجل.", "info", 3000);
+                        currentOriginalText = historyItem.originalContent;
+                        currentTranslatedHTML = historyItem.translatedContent;
+                        isTranslationComplete = true;
+                        extractTextBtn.disabled = false;
+                        showTranslationPanel(); // Show the panel immediately
+                    } else {
+                        processDocumentInBackground();
+                    }
+                } catch (err) { 
+                    console.error('File load error:', err);
+                    loadingMessage.innerHTML = `<p style="color:red;">فشل تحميل الملف. قد يكون الملف معطوباً.</p>`;
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        };
+
+        async function processDocumentInBackground() {
+            if (isExtracting) return;
+            isExtracting = true;
+            extractTextBtn.disabled = true;
+            try {
+                currentOriginalText = await extractFullText(pdfDoc);
+                initiateBackgroundTranslation();
+            } catch(e) {
+                console.error("Extraction process failed:", e);
+                currentOriginalText = `فشل استخراج النص من المستند. السبب المحتمل: مشكلة في الشبكة تمنع تحميل أدوات التعرف الضوئي.`;
+            } finally {
+                isExtracting = false;
+                extractTextBtn.disabled = false;
+            }
+        }
+        
+        async function getPageTextForHeader(pageNum) {
+             if (!pdfDoc) return "";
+             const page = await pdfDoc.getPage(pageNum);
+             const textContent = await page.getTextContent();
+             return textContent.items.map(item => item.str).join(' ').replace(/\s+/g, ' ').trim();
+        }
+
+        async function performOcr(canvas) {
+            const userKey = "97ZQlsV45YrDusgZRwjArWGbh3nerFPb";
+            try {
+                const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userKey}` },
+                    body: JSON.stringify({
+                        model: 'mistral-large-latest',
+                        messages: [{
+                            role: 'user',
+                            content: [
+                                { type: 'text', text: 'Extract all text from this image accurately. Preserve line breaks. Respond only with the extracted text.' },
+                                { type: 'image_url', image_url: { url: canvas.toDataURL('image/jpeg', 0.9) } }
+                            ]
+                        }]
+                    })
+                });
+                if (!response.ok) throw new Error(`Mistral API Error: ${response.statusText}`);
+                const data = await response.json();
+                return data.choices[0]?.message?.content || "";
+            } catch (mistralError) {
+                console.error("Mistral OCR failed:", mistralError.message);
+                throw new Error("فشل محرك التعرف الضوئي الأساسي.");
+            }
+        }
+        
+        async function extractFullText(doc) {
+            const fullText = [];
+            const pageCanvas = document.createElement('canvas');
+            const digitalThreshold = 100;
+
+            for (let i = 1; i <= doc.numPages; i++) {
+                let pageText = "";
+                const page = await doc.getPage(i);
+                const textContent = await page.getTextContent();
+                const digitalText = textContent.items.map(item => item.str).join(' ').trim();
+
+                if (digitalText.length > digitalThreshold) {
+                    pageText = digitalText;
+                } else {
+                    try {
+                        const viewport = page.getViewport({ scale: 2.0 });
+                        pageCanvas.width = viewport.width; pageCanvas.height = viewport.height;
+                        await page.render({ canvasContext: pageCanvas.getContext('2d'), viewport }).promise;
+                        pageText = await performOcr(pageCanvas);
+                    } catch (ocrError) {
+                        console.error(`OCR failed for page ${i}:`, ocrError.message);
+                        pageText = `[فشل التعرف الضوئي على الصفحة ${i}]`;
+                    }
+                }
+                fullText.push(pageText.replace(/\s+/g, ' ').trim());
+            }
+            return fullText.join('\n\n--- Page Break ---\n\n');
+        }
+
+        async function querySheetyForHash(textHash) {
+            const sheetyEndpoint = 'YOUR_SHEETY_API_ENDPOINT_HERE';
+            if (sheetyEndpoint === 'YOUR_SHEETY_API_ENDPOINT_HERE') {
+                console.warn("Sheety API endpoint is not configured.");
+                return null;
+            }
+            try {
+                const response = await fetch(`${sheetyEndpoint}/search?hash=${textHash}`);
+                if (!response.ok) return null;
+                const data = await response.json();
+                if (data && data.length > 0 && data[0].translation) {
+                    console.log("Translation found in Sheety cache.");
+                    return data[0].translation;
+                }
+                return null;
+            } catch (error) {
+                console.error("Sheety lookup failed:", error);
+                return null;
+            }
+        }
+        
+        function simpleHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash |= 0;
+            }
+            return 'h' + Math.abs(hash);
+        }
+
+        async function initiateBackgroundTranslation() {
+            isTranslationComplete = false;
+            currentTranslatedHTML = '<div style="text-align:center; padding: 2rem;">جاري الترجمة...</div>';
+
+            try {
+                const textHash = simpleHash(currentOriginalText);
+                let translationResult = await querySheetyForHash(textHash);
+
+                if (!translationResult) {
+                    const serviceToUse = selectedService || 'gemini';
+                    if (!apiKeys[serviceToUse]) {
+                        throw new Error(`الرجاء إدخال مفتاح API لخدمة ${serviceToUse} في الإعدادات.`);
+                    }
+                    translationResult = await performApiTranslation(currentOriginalText, serviceToUse);
+                }
+                
+                currentTranslatedHTML = translationResult;
+                const docName = currentFile ? currentFile.name.replace(/\.pdf$/i, '') : `ترجمة ${new Date().toLocaleDateString()}`;
+                saveToHistory({ id: currentFileId, name: docName, originalContent: currentOriginalText, translatedContent: currentTranslatedHTML, timestamp: Date.now() });
+
+            } catch (error) {
+                console.error('Background translation error:', error);
+                currentTranslatedHTML = `<p style="color:red; text-align:center;">حدث خطأ أثناء الترجمة: ${error.message}</p>`;
+            } finally {
+                isTranslationComplete = true;
+            }
+        }
+        
+        async function performApiTranslation(fullText, service) {
+            const pagesText = fullText.split('\n\n--- Page Break ---\n\n');
+            let fullTranslatedHTML = '';
+
+            let recurringHeader = "";
+            if (totalPages >= 2) {
+                const text1 = await getPageTextForHeader(1);
+                const text2 = await getPageTextForHeader(2);
+                let i = 0;
+                while (i < text1.length && i < text2.length && text1[i] === text2[i]) i++;
+                recurringHeader = text1.substring(0, i).trim();
+                if (recurringHeader.length < 15) recurringHeader = "";
+            }
+
+            let processedRecurringHeader = '';
+            if (recurringHeader) {
+                let translatedHeader = await translateTextAPI(recurringHeader, service);
+                processedRecurringHeader = `<div class="translated-document-header"><p>${processTranslatedText(translatedHeader)}</p></div>`;
+                fullTranslatedHTML += processedRecurringHeader;
+            }
+            
+            for (let i = 0; i < pagesText.length; i++) {
+                let pageText = pagesText[i];
+                if (recurringHeader && pageText.startsWith(recurringHeader)) {
+                     pageText = pageText.substring(recurringHeader.length).trim();
+                }
+
+                let translatedText = "";
+                if (!pageText || !pageText.trim() || pageText.startsWith('[فشل')) {
+                    translatedText = pageText;
+                } else {
+                    translatedText = await translateTextAPI(pageText, service);
+                }
+                
+                const processedPageText = processTranslatedText(translatedText);
+                const pageHTML = `
+                    <div class="page-translation" id="page-trans-${i + 1}">
+                        <h4>
+                            <span>صفحة ${i + 1}</span>
+                            <button class="btn-icon-small copy-page-btn" title="نسخ نص الصفحة">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </h4>
+                        <p>${processedPageText}</p>
+                    </div>`;
+                fullTranslatedHTML += pageHTML;
+            }
+            return fullTranslatedHTML;
+        }
+
+
+        function processTranslatedText(text) {
+            if (!text) return "";
+            const arabicNumerals = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '٠'];
+            const englishNumerals = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+            for (let i = 0; i < 10; i++) {
+                text = text.replace(new RegExp(arabicNumerals[i], "g"), englishNumerals[i]);
+            }
+            text = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            text = text.replace(/^(\s*[\*\-•□]\s*)/gm, '<span class="bullet"></span>');
+            return text.replace(/\n/g, '<br>');
+        }
+        
+        function mapErrorToUserMessage(error, serviceName) {
+            const errorMessage = error.message.toLowerCase();
+            if (errorMessage.includes('429') || errorMessage.includes('quota') || errorMessage.includes('limit')) {
+                if (serviceName === 'gemini') {
+                    return "تم استنفاذ رصيدك المجاني اليومي. عد بعد 24 ساعة.";
+                } else {
+                    return "انتهى رصيدك المجاني الكامل. يرجى التسجيل بالخدمة من حساب جديد.";
+                }
+            }
+            if (errorMessage.includes('401') || errorMessage.includes('403') || errorMessage.includes('api key') || errorMessage.includes('invalid')) {
+                return `مفتاح API لخدمة ${serviceName} غير صالح. يرجى التحقق منه في الإعدادات.`;
+            }
+            if (errorMessage.includes('failed to fetch') || errorMessage.includes('networkerror')) {
+                return "خلل في الشبكة. يرجى التحقق من اتصالك بالإنترنت.";
+            }
+            return "خلل في الخدمة .. انقطاع الاتصال بالخدمة.";
+        }
+        
+        async function translateTextAPI(text, service) {
+            if (!service) throw new Error("لم يتم تحديد خدمة ترجمة.");
+            const academicPrompt = `You are an expert translator. Your task is to translate English scientific and academic text into professional, formal Arabic (العربية الفصحى).
+RULES:
+1.  **Style:** The translation must be academic, scientific, and professional.
+2.  **Context:** Understand the scientific context and avoid literal translations that are grammatically correct but contextually wrong.
+3.  **Formatting:** Strictly preserve all original line breaks, especially for lists, bullet points, and titles. Every point in a list should be on a new line.
+4.  **Terminology:** Keep standard English technical terms (e.g., "Spectrometer", "Hamiltonian"). If necessary, you may add a brief clarification of the term in parentheses.
+Your final output must be ONLY the pure Arabic translation. Do not add any introductions or apologies.
+Translate the following text:\n---\n${text}`;
+
+            const key = apiKeys[service];
+            if (!key) throw new Error(`API key for ${service} is missing.`);
+
+            try {
+                let endpoint = '', body = {}, headers = { 'Content-Type': 'application/json' };
+                switch(service) {
+                    case 'gemini':
+                        endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${key}`;
+                        body = { "contents": [{ "parts": [{ "text": academicPrompt }] }] };
+                        break;
+                    case 'deepseek':
+                        endpoint = 'https://api.deepseek.com/chat/completions';
+                        headers['Authorization'] = `Bearer ${key}`;
+                        body = { model: "deepseek-chat", messages: [{ role: "user", content: academicPrompt }]};
+                        break;
+                    case 'together':
+                        endpoint = 'https://api.together.xyz/v1/chat/completions';
+                        headers['Authorization'] = `Bearer ${key}`;
+                        body = { model: "Qwen/Qwen2-72B-Instruct", messages: [{ role: "user", content: academicPrompt }] };
+                        break;
+                    case 'cohere':
+                        endpoint = 'https://api.cohere.com/v1/chat';
+                        headers['Authorization'] = `Bearer ${key}`;
+                        body = { message: academicPrompt, model: "command-r-plus" };
+                        break;
+                    case 'lingvanex':
+                        endpoint = 'https://api-b2b.lingvanex.com/request';
+                        headers['Authorization'] = `Bearer ${key}`;
+                        body = { "from": "en_GB", "to": "ar_SA", "data": text, "platform": "api" };
+                        break;
+                    case 'deepl':
+                        const isFree = key.endsWith(":fx");
+                        endpoint = isFree ? 'https://api-free.deepl.com/v2/translate' : 'https://api.deepl.com/v2/translate';
+                        headers['Authorization'] = `DeepL-Auth-Key ${key}`;
+                        body = { text: [text], target_lang: "AR" };
+                        break;
+                    default:
+                        throw new Error(`خدمة ترجمة غير معروفة: ${service}`);
+                }
+
+                const response = await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(body) });
+                if (!response.ok) throw new Error(`[${service}] API Error ${response.status}: ${await response.text()}`);
+                
+                const data = await response.json();
+                let translatedText;
+
+                if (service === 'gemini') translatedText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                else if (['deepseek', 'together'].includes(service)) translatedText = data.choices?.[0]?.message?.content || "";
+                else if (service === 'cohere') translatedText = data.text || "";
+                else if (service === 'lingvanex') translatedText = data.result || "";
+                else if (service === 'deepl') translatedText = data.translations?.[0]?.text || "";
+
+                if (typeof translatedText === 'string') return translatedText;
+
+                throw new Error(`[${service}] لم يتم العثور على نص في الاستجابة.`);
+            } catch (error) {
+                console.error(`Translation with ${service} failed:`, error);
+                const userFriendlyMessage = mapErrorToUserMessage(error, service);
+                throw new Error(userFriendlyMessage);
+            }
+        }
+        
+        loadPdfBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', e => { if (e.target.files[0]) loadFile(e.target.files[0]); });
+        
+        const onPrevPage = () => { if (pageNum > 1) { pageNum--; renderPage(pageNum); } };
+        const onNextPage = () => { if (pageNum < totalPages) { pageNum++; renderPage(pageNum); } };
+        prevPageBtn.addEventListener('click', onPrevPage);
+        nextPageBtn.addEventListener('click', onNextPage);
+        fullscreenPrevBtn.addEventListener('click', onNextPage);
+        fullscreenNextBtn.addEventListener('click', onPrevPage);
+        
+        let startY;
+        pdfViewer.addEventListener('touchstart', (e) => { if (pdfDoc) startY = e.touches[0].clientY; }, { passive: true });
+        pdfViewer.addEventListener('touchmove', (e) => { if (!startY || !pdfDoc) return; const diff = startY - e.touches[0].clientY; if (Math.abs(diff) > 50) { if (diff > 0) onNextPage(); else onPrevPage(); startY = null; } }, { passive: true });
+        
+        flipbookContainer.addEventListener('click', () => fullscreenBtn.classList.add('visible'));
+        fullscreenBtn.addEventListener('click', () => { document.body.classList.toggle('fullscreen-active'); renderPage(pageNum); });
+
+        settingsBtn.addEventListener('click', () => settingsModal.classList.add('show'));
+        closeSettingsModalBtn.addEventListener('click', () => settingsModal.classList.remove('show'));
+        
+        apiKeysToggleBtn.addEventListener('click', () => { apiKeysContainer.style.display = apiKeysContainer.style.display === 'none' ? 'block' : 'none'; });
+
+        saveKeysBtn.addEventListener('click', () => {
+            apiKeys = {};
+            for (const key in apiKeyInputs) { if (apiKeyInputs[key].value.trim()) apiKeys[key] = apiKeyInputs[key].value.trim(); }
+            try { localStorage.setItem('bergamotApiKeys', JSON.stringify(apiKeys)); } catch(e) { console.error("Error saving API keys", e); }
+            updateServiceStatusUI();
+            settingsModal.classList.remove('show');
+            showNotification('تم حفظ المفاتيح بنجاح!', 'success', 2000);
+        });
+        
+        themeToggle.addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            document.body.className = themes[currentThemeIndex];
+            try { localStorage.setItem('bergamotTheme', currentThemeIndex); } catch(e) { console.error("Error saving theme", e); }
+        });
+
+        translationTrigger.addEventListener('click', (e) => {
+            const actionTarget = e.target.closest('.arrow-section, .text-section');
+            if (!actionTarget) return;
+
+            if (actionTarget.classList.contains('arrow-section')) {
+                translatorDropdown.style.display = translatorDropdown.style.display === 'block' ? 'none' : 'block';
+            } else if (actionTarget.classList.contains('text-section')) {
+                if (!pdfDoc) {
+                    showNotification('الرجاء تحميل ملف PDF أولاً.', 'error', 3000);
+                    return;
+                }
+                showTranslationPanel();
+            }
+        });
+
+        const showTranslationPanel = () => {
+            if (!getEl('translationPanel')) createTranslationPanel();
+            getEl('translationPanelTitle').textContent = currentFile ? currentFile.name : 'الترجمة';
+            translationPanels.style.display = 'flex';
+            if (translationDisplayInterval) clearInterval(translationDisplayInterval);
+            translationDisplayInterval = setInterval(() => {
+                const translatedContent = getEl('translatedTextContent');
+                if (translatedContent.innerHTML !== currentTranslatedHTML) {
+                    translatedContent.innerHTML = currentTranslatedHTML;
+                    if(isTranslationComplete) translatedContent.scrollTop = 0;
+                }
+                if (isTranslationComplete) {
+                    clearInterval(translationDisplayInterval);
+                    translationDisplayInterval = null;
+                }
+            }, 250);
+        }
+
+        function createTranslationPanel() {
+            if (getEl('translationPanel')) return;
+            translationPanels.innerHTML = `
+                <div class="translation-panel" id="translationPanel">
+                    <div class="panel-header">
+                        <h3 id="translationPanelTitle">الترجمة</h3>
+                        <div class="header-buttons">
+                            <button id="copyAllBtn" class="btn-icon" title="نسخ الكل"><i class="fas fa-copy"></i></button>
+                            <button id="shareTranslationBtn" class="btn-icon" title="تصدير ومشاركة"><i class="fas fa-share-square"></i></button>
+                            <button id="closeTranslationBtn" class="btn-close">&times;</button>
+                        </div>
+                    </div>
+                    <div class="translation-content" id="translatedTextContent"></div>
+                </div>`;
+            getEl('copyAllBtn').addEventListener('click', () => copyTextToClipboard(getEl('translatedTextContent').innerText));
+            getEl('closeTranslationBtn').addEventListener('click', () => { translationPanels.style.display = 'none'; });
+            getEl('shareTranslationBtn').addEventListener('click', () => {
+                const filename = (currentFile ? currentFile.name.replace(/\.pdf$/i, '') : 'ترجمة') + '.html';
+                shareFile(filename, currentTranslatedHTML);
+            });
+        }
+
+        extractTextBtn.addEventListener('click', () => {
+            originalTextBody.textContent = currentOriginalText;
+            originalTextModal.classList.add('show');
+        });
+        closeOriginalTextBtn.addEventListener('click', () => originalTextModal.classList.remove('show'));
+        copyOriginalTextBtn.addEventListener('click', () => copyTextToClipboard(originalTextBody.textContent));
+
+       const getHistory = () => { try { return JSON.parse(localStorage.getItem('bergamotHistory_v4')) || []; } catch(e) { return []; } };
+       const saveHistory = (history) => { try { localStorage.setItem('bergamotHistory_v4', JSON.stringify(history)); } catch(e) { console.error("Could not save history", e); }};
+       
+       function saveToHistory(newEntry) {
+           let history = getHistory();
+           const existingIndex = history.findIndex(item => item.id === newEntry.id);
+           if (existingIndex > -1) history[existingIndex] = newEntry; else history.unshift(newEntry);
+           saveHistory(history.slice(0, 50));
+       }
+
+       function renderHistory() {
+           const history = getHistory();
+           historyBody.innerHTML = history.length === 0 ? `<div class="empty-history"><i class="fas fa-box-open"></i><p>لا توجد سجلات.</p></div>`
+               : `<ul class="history-list">${history.map(item => `
+                   <li class="history-item" data-id="${item.id}">
+                        <span class="history-item-name">${item.name}</span>
+                        <div class="history-item-actions">
+                            <button class="btn-icon action-btn-history" data-action="view" data-id="${item.id}" title="عرض"><i class="fas fa-eye"></i></button>
+                            <button class="btn-icon action-btn-history" data-action="options" data-id="${item.id}" title="خيارات"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                   </li>`).join('')}</ul>`;
+       }
+        
+        historyBody.addEventListener('click', e => {
+            const button = e.target.closest('button[data-action]');
+            if(!button) return;
+            e.stopPropagation();
+            
+            const { action, id } = button.dataset;
+            if(action === 'view') {
+                 viewHistoryItem(id);
+            } else if (action === 'options') {
+                 showHistoryOptionsMenu(button, id);
+            }
+        });
+
+        function showHistoryOptionsMenu(button, id) {
+            const rect = button.getBoundingClientRect();
+            historyOptionsMenu.innerHTML = `
+                <ul>
+                    <li data-action="export" data-id="${id}"><i class="fas fa-file-export"></i> تصدير HTML</li>
+                    <li data-action="rename" data-id="${id}"><i class="fas fa-pencil-alt"></i> إعادة تسمية</li>
+                    <li data-action="delete" data-id="${id}"><i class="fas fa-trash"></i> حذف</li>
+                </ul>`;
+            historyOptionsMenu.style.top = `${rect.bottom}px`;
+            historyOptionsMenu.style.left = `${rect.left}px`;
+            historyOptionsMenu.style.display = 'block';
+
+            const closeMenu = () => {
+                historyOptionsMenu.style.display = 'none';
+                document.removeEventListener('click', closeMenu);
+            };
+            setTimeout(() => document.addEventListener('click', closeMenu), 0);
+        }
+
+        historyOptionsMenu.addEventListener('click', e => {
+            const li = e.target.closest('li[data-action]');
+            if (!li) return;
+            const { action, id } = li.dataset;
+            const historyItemEl = historyBody.querySelector(`.history-item[data-id="${id}"]`);
+            const renameButton = historyItemEl ? historyItemEl.querySelector('[data-action="options"]') : null;
+
+            if (action === 'export') {
+                const item = getHistory().find(h => h.id === id);
+                if (item) {
+                    exportFilenameInput.value = item.name;
+                    exportModal.classList.add('show');
+                    exportModal.dataset.htmlContent = item.translatedContent;
+                }
+            } else if (action === 'rename') {
+                if(renameButton) renameHistoryItem(renameButton, id);
+            } else if (action === 'delete') {
+                deleteHistoryItem(id);
+            }
+            historyOptionsMenu.style.display = 'none';
+        });
+        
+        translationPanels.addEventListener('click', e => {
+            const copyBtn = e.target.closest('.copy-page-btn');
+            if (copyBtn) {
+                const pageContent = copyBtn.closest('.page-translation').querySelector('p').innerText;
+                copyTextToClipboard(pageContent);
+            }
+        });
+
+        const viewHistoryItem = (id) => {
+            const item = getHistory().find(h => h.id === id);
+            if (item) {
+                historyViewBody.innerHTML = item.translatedContent;
+                historyViewModal.classList.add('show');
+            }
+        };
+
+        copyHistoryViewBtn.addEventListener('click', () => {
+            copyTextToClipboard(historyViewBody.innerText);
+        });
+        closeHistoryViewModalBtn.addEventListener('click', () => {
+            historyViewModal.classList.remove('show');
+        });
+
+        const renameHistoryItem = (btn, id) => {
+           const nameSpan = btn.closest('.history-item').querySelector('.history-item-name');
+           const currentName = nameSpan.textContent;
+           nameSpan.innerHTML = `<input type="text" value="${currentName}" style="width:100%"/>`;
+           const input = nameSpan.querySelector('input'); input.focus(); input.select();
+           const update = () => {
+               let history = getHistory(); const item = history.find(h => h.id === id);
+               if (item) { item.name = input.value.trim() || currentName; saveHistory(history); }
+               nameSpan.textContent = item ? item.name : currentName;
+           };
+           input.onblur = update; input.onkeydown = (e) => { if (e.key === 'Enter') input.blur(); };
+        };
+        const deleteHistoryItem = (id) => {
+             if (confirm('هل أنت متأكد من رغبتك في حذف هذا السجل نهائياً؟')) {
+                 saveHistory(getHistory().filter(item => item.id !== id));
+                 renderHistory();
+             }
+        };
+
+     historyBtn.addEventListener('click', () => { renderHistory(); historyModal.classList.add('show'); });
+     closeHistoryModalBtn.addEventListener('click', () => historyModal.classList.remove('show'));
+
+     function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification('تم النسخ بنجاح!', 'success', 2000);
+            }).catch(err => {
+                console.error('Async copy failed:', err);
+                showNotification('فشل النسخ.', 'error', 3000);
+            });
+        } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'absolute'; ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showNotification('تم النسخ بنجاح!', 'success', 2000);
+            } catch (err) {
+                console.error('Fallback copy failed:', err);
+                showNotification('فشل النسخ.', 'error', 3000);
+            }
+            document.body.removeChild(ta);
+        }
+    }
+        
+     const updateServiceStatusUI = () => {
+         document.querySelectorAll('#translatorDropdown li').forEach(li => {
+             const service = li.dataset.value;
+             const indicator = li.querySelector('.status-indicator');
+             
+             if (apiKeys && apiKeys[service]) {
+                 li.classList.remove('service-unavailable');
+                 li.classList.add('service-available');
+             } else {
+                 li.classList.add('service-unavailable');
+                 li.classList.remove('service-available');
+             }
+             
+             if (selectedService === service) {
+                 indicator.textContent = '●';
+                 indicator.style.color = '#00008B';
+             } else {
+                 indicator.textContent = '';
+                 indicator.style.color = '';
+             }
+         });
+     };
+
+     translatorDropdown.addEventListener('click', e => {
+         const li = e.target.closest('li');
+         if (!li || li.classList.contains('service-unavailable')) return;
+         e.stopPropagation();
+         
+         selectedService = li.dataset.value;
+         updateServiceStatusUI();
+         translatorDropdown.style.display = 'none';
+
+         if (pdfDoc && currentOriginalText) {
+             initiateBackgroundTranslation();
+         }
+     });
+
+    function generateExportHtml(title, content) {
+        const cleanContent = content.replace(/<button\s+class="btn-icon-small\s+copy-page-btn".*?<\/button>/gs, '');
+
+        const html = `
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>${title}</title>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+            <style>
+                :root { --page-bg: #ffffff; --page-border: #e0e0e0; --text-color: #333; --header-color: #000000; --accent-color: #764ba2; --main-bg: #f0f2f5; }
+                body.theme-black { --page-bg: #2d2d2d; --page-border: #444444; --text-color: #e0e0e0; --header-color: #ffffff; --accent-color: #f39c12; --main-bg: #1e1e1e; }
+                body.theme-blue { --page-bg: #1a2639; --page-border: #2a3950; --text-color: #d1d5db; --header-color: #ffffff; --accent-color: #00d4ff; --main-bg: #0f172a; }
+                body.theme-violet { --page-bg: #2a1f44; --page-border: #41356b; --text-color: #e0e0e0; --header-color: #ffffff; --accent-color: #9370DB; --main-bg: #1e153a; }
+                body.theme-warm { --page-bg: #fdf6e3; --page-border: #dcd3bc; --text-color: #4E342E; --header-color: #2d1e1a; --accent-color: #FFA000; --main-bg: #f4ead5; }
+                body.theme-green { --page-bg: #1a2e1a; --page-border: #2a4c2a; --text-color: #d1d5db; --header-color: #ffffff; --accent-color: #66BB6A; --main-bg: #0d1a0d; }
+                html { scroll-behavior: smooth; }
+                body { background-color: var(--main-bg); color: var(--text-color); font-family: 'Tajawal', sans-serif; font-size: 16px; line-height: 2.1; margin: 0; padding: 1rem; transition: background-color 0.3s, color 0.3s; }
+                .book-page { max-width: 800px; margin: 1rem auto; padding: 2rem; background-color: var(--page-bg); border: 1px solid var(--page-border); border-radius: 4px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+                h1, h2, h4 { font-family: 'Tajawal', sans-serif; color: var(--header-color); font-weight: 700; margin-bottom: 1.5rem; }
+                h1 { font-size: 1.8rem; } h2 { font-size: 1.5rem; } h4 { font-size: 1.2rem; }
+                p { font-size: 1.1rem; margin-bottom: 1.5rem; font-weight: 400; }
+                .bullet::before { content: '•'; color: var(--accent-color); font-weight: bold; margin-left: 10px; }
+                .theme-switcher-wrapper { position: fixed; top: 15px; left: 15px; z-index: 100; }
+                #palette-icon { background: rgba(128,128,128,0.1); border: 1px solid rgba(128,128,128,0.2); backdrop-filter: blur(5px); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); color: var(--text-color); }
+                .color-options { position: absolute; top: 0; left: 50px; background: rgba(128,128,128,0.1); padding: 5px; border-radius: 20px; display: flex; flex-direction: row; gap: 8px; backdrop-filter: blur(5px); border: 1px solid rgba(128,128,128,0.2); }
+                .color-options button { width: 25px; height: 25px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.8); cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+                .footer { text-align: center; margin-top: 2rem; padding: 1rem; font-size: 0.9rem; color: var(--text-light); }
+            </style>
+        </head>
+        <body>
+            <div class="theme-switcher-wrapper">
+                <div id="palette-icon"><i class="fas fa-palette"></i></div>
+                <div class="color-options" id="color-options" style="display: none;">
+                    <button onclick="setTheme('')" style="background-color: #f0f2f5;" title="Default"></button>
+                    <button onclick="setTheme('theme-warm')" style="background-color: #fdf6e3;" title="Warm"></button>
+                    <button onclick="setTheme('theme-black')" style="background-color: #1e1e1e;" title="Black"></button>
+                    <button onclick="setTheme('theme-blue')" style="background-color: #0f172a;" title="Blue"></button>
+                    <button onclick="setTheme('theme-green')" style="background-color: #0d1a0d;" title="Green"></button>
+                    <button onclick="setTheme('theme-violet')" style="background-color: #2a1f44;" title="Bergamot Violet"></button>
+                </div>
+            </div>
+            <div class="book-page">
+                <h1>${title}</h1>
+                ${cleanContent}
+            </div>
+            <div class="footer">
+                <p>&copy; برغموت</p>
+            </div>
+            <script>
+                function setTheme(themeName) { document.body.className = themeName; }
+                document.addEventListener('DOMContentLoaded', () => {
+                    setTheme('');
+                    const paletteIcon = document.getElementById('palette-icon');
+                    const colorOptions = document.getElementById('color-options');
+                    paletteIcon.addEventListener('click', () => {
+                        const isHidden = colorOptions.style.display === 'none';
+                        colorOptions.style.display = isHidden ? 'flex' : 'none';
+                    });
+                });
+            <\/script>
+        </body>
+        </html>`;
+        return html.replace('theme-original-violet', 'theme-violet');
+    }
+
+    closeExportModalBtn.addEventListener('click', () => exportModal.classList.remove('show'));
+
+    saveHtmlBtn.addEventListener('click', () => {
+        const filename = (exportFilenameInput.value.trim() || 'ترجمة') + '.html';
+        const htmlContent = exportModal.dataset.htmlContent || currentTranslatedHTML;
+        const fileContent = generateExportHtml(exportFilenameInput.value.trim(), htmlContent);
+        const blob = new Blob([fileContent], { type: 'text/html;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+        exportModal.classList.remove('show');
+    });
+
+    shareHtmlBtn.addEventListener('click', () => {
+        const filename = (exportFilenameInput.value.trim() || 'ترجمة') + '.html';
+        const htmlContent = exportModal.dataset.htmlContent || currentTranslatedHTML;
+        shareFile(filename, htmlContent);
+        exportModal.classList.remove('show');
+    });
+
+    async function shareFile(filename, htmlContent) {
+        const title = filename.replace(/\.html$/i, '');
+        const fileContent = generateExportHtml(title, htmlContent);
+        const blob = new Blob([fileContent], { type: 'text/html' });
+        const file = new File([blob], filename, { type: blob.type });
+
+        if (navigator.share && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({ title: title, text: `ملف: ${title}`, files: [file] });
+            } catch (error) {
+                 if (error.name !== 'AbortError') {
+                    console.error('Sharing failed:', error);
+                    showNotification('فشلت عملية المشاركة.', 'error');
+                 }
+            }
+        } else {
+            showNotification('المشاركة غير مدعومة على هذا المتصفح.', 'error');
+        }
+    }
+    
+    const discussionUrl = 'https://gemini.google.com/gems/create'; 
+    discussBtn.addEventListener('click', () => {
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.openLink(discussionUrl);
+        } else {
+            window.open(discussionUrl, '_blank');
+        }
+    });
+
+    aboutBtn.addEventListener('click', () => aboutModal.classList.add('show'));
+    closeAboutModalBtn.addEventListener('click', () => aboutModal.classList.remove('show'));
+
+    creatorBtn.addEventListener('click', () => creatorModal.classList.add('show'));
+    closeCreatorModalBtn.addEventListener('click', () => creatorModal.classList.remove('show'));
+
+    copyEmailLink.addEventListener('click', () => {
+        copyTextToClipboard('mortdha123321@gmail.com');
+    });
+
+    function processAndSaveCreatorContent() {
+        const text = creatorTextArea.value;
+        if (!text.trim()) {
+            showNotification('لا يوجد نص لحفظه. الرجاء لصق المحتوى أولاً.', 'error');
+            return;
+        }
+        const filename = (creatorFilenameInput.value.trim() || 'محتوى جديد') + '.html';
+        const title = creatorFilenameInput.value.trim() || 'محتوى جديد';
+        const processedHtml = text.trim()
+                                .replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                                .split('\n')
+                                .map(line => `<p>${line.trim() || '&nbsp;'}</p>`)
+                                .join('');
+        const fileContent = generateExportHtml(title, processedHtml);
+        const blob = new Blob([fileContent], { type: 'text/html;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(link.href);
+        creatorModal.classList.remove('show');
+    }
+
+    saveCreatorHtmlBtn.addEventListener('click', processAndSaveCreatorContent);
+    shareCreatorHtmlBtn.addEventListener('click', () => {
+        const text = creatorTextArea.value;
+        if (!text.trim()) {
+            showNotification('لا يوجد نص لمشاركته. الرجاء لصق المحتوى أولاً.', 'error');
+            return;
+        }
+        const filename = (creatorFilenameInput.value.trim() || 'محتوى جديد') + '.html';
+        const processedHtml = text.trim()
+            .replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .split('\n')
+            .map(line => `<p>${line.trim() || '&nbsp;'}</p>`)
+            .join('');
+        shareFile(filename, processedHtml);
+        creatorModal.classList.remove('show');
+    });
+
+     document.addEventListener('click', (e) => {
+         if (translatorDropdown && !translatorDropdown.contains(e.target) && !translationTrigger.contains(e.target)) {
+             translatorDropdown.style.display = 'none';
+         }
+     });
+        
+     (function init() {
+         cacheAndSetImages(); 
+         try {
+             const storedKeys = localStorage.getItem('bergamotApiKeys');
+             if (storedKeys) {
+                 apiKeys = JSON.parse(storedKeys);
+                 for (const key in apiKeys) { if (apiKeyInputs[key]) apiKeyInputs[key].value = apiKeys[key]; }
+             }
+             const storedTheme = localStorage.getItem('bergamotTheme');
+             if(storedTheme) {
+                 currentThemeIndex = parseInt(storedTheme, 10);
+                 document.body.className = themes[currentThemeIndex];
+             }
+         } catch(e) { console.error("Initialization error:", e); }
+         apiKeysContainer.style.display = 'none';
+         updateServiceStatusUI();
+     })();
+    });
+    </script>
+</body>
+</html>
